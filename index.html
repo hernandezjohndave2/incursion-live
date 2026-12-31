@@ -88,7 +88,7 @@ function fly(dt){for(let i=fired.length-1;i>=0;i--){const f=fired[i];f.t+=dt;
  f.m.position.lerpVectors(f.from,to,p*p);f.m.lookAt(to);
  if(p===1){drop(f);f.m=mesh(ball(.3,12),new T.MeshBasicMaterial({color:0xffd9a0}),to.x,to.y,to.z);f.boom=true;f.t=0}}}
 
-const bubbles=heroes.map(()=>{const d=document.createElement('div');d.className='say';d.textContent='All Hail to Dr. Doom';document.body.appendChild(d);return d});
+const bubbles=heroes.map(()=>{const d=document.createElement('div');d.className='say';d.textContent='All Hail GOD EMPEROR DOOM!';document.body.appendChild(d);return d});
 function speak(show){heroes.forEach((s,i)=>{const v=s.getWorldPosition(new T.Vector3());v.y+=s.scale.y/2;v.project(cam);const b=bubbles[i];
  b.style.left=(v.x+1)/2*innerWidth+'px';b.style.top=(1-v.y)/2*innerHeight-(innerWidth<700&&i%2?52:0)+'px';b.style.opacity=show?1:0})}
 
